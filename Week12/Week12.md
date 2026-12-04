@@ -61,6 +61,8 @@ $$
 
 求 $\det(M)$.
 
+>$\det(M)=\det(B-A)\det(B+A)=\det(A)\det(3A)=3^2\det(A)^2=9\cdot(-\frac{1}{2}\cdot2)^2=9$.
+
 **5.** 设 $n\ge3$，$A$ 为 $n$ 阶实对称矩阵，
 
 $$
@@ -81,13 +83,38 @@ $$
 
 求 $B$ 的所有特征值.
 
+>$\begin{aligned}|B-\lambda I|&=\begin{vmatrix}a_1+b_1-\lambda&a_1+b_2&\cdots&a_1+b_n\\a_2+b_1&a_2+b_2-\lambda&\cdots&a_2+b_n\\\vdots&\vdots&&\vdots\\a_n+b_1&a_n+b_2&\cdots&a_n+b_n-\lambda\end{vmatrix}\\&=(\lambda)^{n-2}(\lambda^2-\lambda(\sum\limits_{i=1}^n(a_i+b_i))+(\sum\limits_{i=1}^na_i)(\sum\limits_{j=1}^nb_j)-n\sum\limits_{i=1}^na_i b_i)\end{aligned}$.
+>
+>解得 $\lambda=0$。
+
 **6.** 设 $A$ 是 $3$ 阶正交矩阵，且 $|A|=1$.
 
 (1) 证明：$1$ 是 $A$ 的特征值.
 
+>由于 $A$ 是正交矩阵，因此 $AA^T=I_3$，因此 $|A|^2=|AA^T|=|I_3|=1$，所以 $|A|=\pm1$，又因为 $|A|=1$，而 $|A|=\lambda_1\lambda_2\lambda_3$，其中 $\lambda_1,\lambda_2,\lambda_3$ 是 $A$ 的特征值，因此 $\lambda_1\lambda_2\lambda_3=1$，所以 $1$ 是 $A$ 的特征值.
+
 (2) 证明：$A$ 的特征多项式可表示为 $f(\lambda)=\lambda^{3}-a\lambda^{2}+a\lambda-1\ (a\in\mathbb{R})$.
 
+>由于 $A$ 是 $3$ 阶矩阵，因此 $f(\lambda)=\lambda^{3}-a\lambda^{2}+b\lambda-c\ (a,b,c\in\mathbb{R})$，又因为 $|A|=1$，所以 $c=1$，因此 $f(\lambda)=\lambda^{3}-a\lambda^{2}+b\lambda-1$，又因为 $1$ 是 $A$ 的特征值，所以 $f(1)=0$，因此 $1-a+b-1=0$，所以 $b=a$，因此 $f(\lambda)=\lambda^{3}-a\lambda^{2}+a\lambda-1$.
+
 (3) 如果 $A$ 的特征值全为实数，且 $|A+I_3|\neq0$，证明：$A^{T}=A^{2}-3A+3I_3$.
+
+>由于 $A$ 是正交矩阵，因此 $A^T=A^{-1}$。又因为 $A$ 的特征值全为实数，所以 $A$ 可以对角化。设 $P$ 是可逆矩阵，使得 $P^{-1}AP=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$，其中 $\lambda_1,\lambda_2,\lambda_3$ 是 $A$ 的特征值。则有
+>$$
+>A^{T}=(P^{-1}AP)^{T}=P^{T}\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)P^{-T}
+>$$
+>又因为 $|A+I_3|\neq0$，所以 $\lambda_i+1\neq0$，因此 $\frac{1}{\lambda_i+1}$ 存在。于是有
+>$$
+>A^{T}=P^{T}\operatorname{diag}\left(\frac{1}{\lambda_1+1},\frac{1}{\lambda_2+1},\frac{1}{\lambda_3+1}\right)P^{-T}
+>$$
+>而
+>$$
+>A^{2}-3A+3I_3=P^{T}\operatorname{diag}(\lambda_1^2-3\lambda_1+3,\lambda_2^2-3\lambda_2+3,\lambda_3^2-3\lambda_3+3)P^{-T}
+>$$
+>由于 $\lambda_i^2-3\lambda_i+3=(\lambda_i-1)^2+2>0$，所以有
+>$$
+>A^{T}=A^{2}-3A+3I_3.
+>$$
 
 **7.** $k$ 取何值时，矩阵
 
@@ -100,6 +127,17 @@ A=\begin{bmatrix}
 $$
 
 可以对角化？在 $A$ 可以对角化时，求可逆矩阵 $P$，使 $P^{-1}AP$ 成为对角阵.
+
+>$|A-\lambda I|=\begin{vmatrix}7-\lambda&2&-2\\-k&3-\lambda&k\\4&2&1-\lambda\end{vmatrix}=-(\lambda-3)^2(\lambda-5)$.
+>
+>$\lambda_1=3$，代数重数为 $2$，$\lambda_2=5$，代数重数为 $1$.
+>
+>$\lambda=3$ 时，解方程组 $(A-3I)x=0$，得到 $\alpha_1=\begin{bmatrix}\frac{\sqrt3}3\\\frac{\sqrt3}3\\\frac{\sqrt3}3\end{bmatrix},\alpha_2=\begin{bmatrix}\frac{\sqrt5}5\\0\\\frac{2\sqrt5}5\end{bmatrix}$ 是 $A$ 从属于特征值 $\lambda_1=3$ 的线性无关的特征向量.
+>
+>$\lambda=5$ 时，解方程组 $(A-5I)x=0$，得到 $\alpha_3=\begin{bmatrix}-\frac{\sqrt2}2\\\frac{\sqrt2}2\\0\end{bmatrix}$ 是 $A$ 从属于特征值 $\lambda_2=5$ 的特征向量.
+>
+>$P=\begin{bmatrix}\alpha_1&\alpha_2&\alpha_3\end{bmatrix}=\begin{bmatrix}\frac{\sqrt3}3&\frac{\sqrt5}5&-\frac{\sqrt2}2\\\frac{\sqrt3}3&0&\frac{\sqrt2}2\\\frac{\sqrt3}3&\frac{2\sqrt5}5&0\end{bmatrix}$，则 $P^{-1}AP=\operatorname{diag}(3,3,5)$.
+
 
 **8.** 设
 
@@ -132,7 +170,22 @@ $$
 
 (1) 求 $x$ 与 $y$；
 
+>$|A-\lambda I|=\begin{vmatrix}3-\lambda&0&0\\0&1-\lambda&1\\0&1&x-\lambda\end{vmatrix}=(3-\lambda)((1-\lambda)(x-\lambda)-1)=(3-\lambda)(\lambda^2-(x+1)\lambda+x-1)$
+>
+>由于 $A\sim B$，所以 $|A-\lambda I|=|B-\lambda I|$，因此有
+>$$
+>(3-\lambda)(\lambda^2-(x+1)\lambda+x-1)=(2-\lambda)(y-\lambda)(3-\lambda)
+>$$
+>比较系数，得到 $x=2$，$y=1$.
+
 (2) 求一可逆矩阵 $P$，使得 $P^{-1}AP=B$.
+
+>当 $\lambda=2$ 时，解方程组 $(A-2I)x=0$，得到 $\alpha_1=\begin{bmatrix}0\\\frac{\sqrt2}2\\\frac{\sqrt2}2\end{bmatrix}$ 是 $A$ 从属于特征值 $\lambda_1=2$ 的特征向量.
+>
+>当 $\lambda=1$ 时，解方程组 $(A-I)x=0$，得到 $\alpha_2=\begin{bmatrix}0\\-\frac{\sqrt2}2\\\frac{\sqrt2}2\end{bmatrix}$ 是 $A$ 从属于特征值 $\lambda_2=1$ 的特征向量.
+>当 $\lambda=3$ 时，解方程组 $(A-3I)x=0$，得到 $\alpha_3=\begin{bmatrix}1\\0\\0\end{bmatrix}$ 是 $A$ 从属于特征值 $\lambda_3=3$ 的特征向量.
+>
+>$P=\begin{bmatrix}\alpha_1&\alpha_2&\alpha_3\end{bmatrix}=\begin{bmatrix}0&0&1\\\frac{\sqrt2}2&-\frac{\sqrt2}2&0\\\frac{\sqrt2}2&\frac{\sqrt2}2&0\end{bmatrix}$，则 $P^{-1}AP=B$.
 
 **10.** 已知矩阵
 
@@ -146,15 +199,71 @@ $$
 
 的特征方程有一个二重根，求 $a$ 的值，并讨论 $A$ 是否可以对角化.
 
+>$|A-\lambda I|=\begin{vmatrix}5-\lambda&-2&3\\1&2-\lambda&3\\-1&a&1-\lambda\end{vmatrix}=-\lambda^3+8\lambda^2+(3a-22)\lambda-12a+24$.
+>
+>设 $f(\lambda)=-\lambda^3+8\lambda^2+(3a-22)\lambda-12a+24=-(\lambda-\lambda_1)(\lambda-\lambda_2)^2$，其中 $\lambda_1\neq\lambda_2$，则有
+>$$
+>\begin{cases}
+>\lambda_1+2\lambda_2=8\\
+>\lambda_1\lambda_2+\lambda_2^2=3a-22\\
+>\lambda_1\lambda_2^2=12a-24
+>\end{cases}
+>$$
+>解得 $a=2$，$\lambda_1=6$，$\lambda_2=1$.
+>
+>对于 $\lambda_1=6$，$r(A-6I)=2$，因此 $\lambda_1=6$ 的几何重数为 $1$.
+>
+>对于 $\lambda_2=1$，$r(A-I)=1$，因此 $\lambda_2=1$ 的几何重数为 $2$。
+>
+>由于每个特征值的几何重数等于其代数重数，所以 $A$ 可以对角化.
+
 **11.** 求正交阵 $Q$，使得 $Q^{T}AQ$ 为对角阵.
 
 (1) $A=\begin{bmatrix}2&1&0\\1&3&1\\0&1&2\end{bmatrix}$；
 
+>$f(\lambda)=|A-\lambda I|=\begin{vmatrix}2-\lambda&1&0\\1&3-\lambda&1\\0&1&2-\lambda\end{vmatrix}=-\lambda^3+7\lambda^2-14\lambda+8=-(\lambda-1)(\lambda-2)(\lambda-4)$.
+>
+>对于 $\lambda=1$，解方程组 $(A-I)x=0$，得到 $\alpha_1=\begin{bmatrix}-\frac{\sqrt3}3\\\frac{\sqrt3}3\\-\frac{\sqrt3}3\end{bmatrix}$ 是 $A$ 从属于特征值 $\lambda_1=1$ 的特征向量.
+>
+>对于 $\lambda=2$，解方程组 $(A-2I)x=0$，得到 $\alpha_2=\begin{bmatrix}-\frac{\sqrt6}6\\\frac{\sqrt6}3\\\frac{\sqrt6}6\end{bmatrix}$ 是 $A$ 从属于特征值 $\lambda_2=2$ 的特征向量.
+>
+>对于 $\lambda=4$，解方程组 $(A-4I)x=0$，得到 $\alpha_3=\begin{bmatrix}\frac{\sqrt2}2\\0\\-\frac{\sqrt2}2\end{bmatrix}$ 是 $A$ 从属于特征值 $\lambda_3=4$ 的特征向量.
+>
+>$Q=\begin{bmatrix}\alpha_1&\alpha_2&\alpha_3\end{bmatrix}=\begin{bmatrix}-\frac{\sqrt3}3&-\frac{\sqrt6}6&\frac{\sqrt2}2\\\frac{\sqrt3}3&\frac{\sqrt6}3&0\\-\frac{\sqrt3}3&\frac{\sqrt6}6&-\frac{\sqrt2}2\end{bmatrix}$.
+
 (2) $A=\begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}$.
+
+>$f(\lambda)=|A-\lambda I|=\begin{vmatrix}2-\lambda&1&1\\1&2-\lambda&1\\1&1&2-\lambda\end{vmatrix}=-\lambda^3+6\lambda^2-9\lambda+4=-(\lambda-1)^2(\lambda-4)$.
+>
+>当 $\lambda=1$ 时，解方程组 $(A-I)x=0$，得到 $\alpha_1=\begin{bmatrix}-\frac{\sqrt2}2\\\frac{\sqrt2}2\\0\end{bmatrix},\alpha_2=\begin{bmatrix}-\frac{\sqrt6}6\\-\frac{\sqrt6}6\\\frac{\sqrt6}3\end{bmatrix}$ 是 $A$ 从属于特征值 $\lambda_1=1$ 的线性无关的特征向量.
+>
+>当 $\lambda=4$ 时，解方程组 $(A-4I)x=0$，得到 $\alpha_3=\begin{bmatrix}\frac{\sqrt3}3\\\frac{\sqrt3}3\\\frac{\sqrt3}3\end{bmatrix}$ 是 $A$ 从属于特征值 $\lambda_2=4$ 的特征向量.
+>
+>$Q=\begin{bmatrix}\alpha_1&\alpha_2&\alpha_3\end{bmatrix}=\begin{bmatrix}-\frac{\sqrt2}2&-\frac{\sqrt6}6&\frac{\sqrt3}3\\\frac{\sqrt2}2&-\frac{\sqrt6}6&\frac{\sqrt3}3\\0&\frac{\sqrt6}3&\frac{\sqrt3}3\end{bmatrix}$.
 
 **12.** 设 $3$ 阶实对称矩阵 $A$ 的秩为 $2$，$\lambda_1=\lambda_2=4$，并且 $\alpha_1=(1,1,0)^{T},\alpha_2=(2,1,1)^{T},\alpha_3=(-1,-2,1)^{T}$ 都是 $A$ 从属于特征值 $\lambda_2=4$ 的特征向量，求矩阵 $A$.
 
+>$B=\operatorname{diag}(0,4,4)\sim A$.
+>
+>由于任意不同特征值对应的特征向量相互正交，因此
+>
+>$$\begin{cases}\alpha_1^T\alpha_3=0\\ \alpha_2^T\alpha_3=0\end{cases}$$
+>
+>取 $\alpha_3=(1,-1,-1)^T$.
+>
+>$P=\begin{bmatrix}\frac{1}{\sqrt3}\alpha_3&\frac{1}{\sqrt2}\alpha_1&\frac{1}{\sqrt6}\alpha_2\end{bmatrix}=\begin{bmatrix}\frac{1}{\sqrt3}&\frac{1}{\sqrt2}&\frac{1}{\sqrt6}\\\frac{-1}{\sqrt3}&\frac{1}{\sqrt2}&\frac{-1}{\sqrt6}\\\frac{-1}{\sqrt3}&0&\frac{1}{\sqrt6}\end{bmatrix}$，则 $P^{-1}AP=B$.
+>
+>因此 $A=PBP^{-1}=PBP^T$.
+>
+>则 $A=\begin{bmatrix}\frac{8}{3}&\frac{4}{3}&\frac{4}{3}\\\frac{4}{3}&\frac{8}{3}&-\frac{4}{3}\\\frac{4}{3}&-\frac{4}{3}&\frac{8}{3}\end{bmatrix}$.
+
 **13.** 设 $A,B$ 为实对称矩阵，并且 $A$ 和 $B$ 具有相同的特征多项式，证明：$A\sim B$.
+
+>由于 $A,B$ 为实对称矩阵，则必存在正交矩阵 $P,Q$，使得 $P^{-1}AP=\operatorname{diag}(\lambda_1,\lambda_2,\cdots,\lambda_n)$，$Q^{-1}BQ=\operatorname{diag}(\lambda_1,\lambda_2,\cdots,\lambda_n)$，其中 $\lambda_1,\lambda_2,\cdots,\lambda_n$ 是 $A,B$ 的特征值。
+>
+>则 $A\sim\operatorname{diag}(\lambda_1,\lambda_2,\cdots,\lambda_n)\sim B$.
+>
+>因此 $A\sim B$.
 
 **14.** 设 $A=(a_{ij})_{n\times n}$ 是一个上三角阵，证明：
 
