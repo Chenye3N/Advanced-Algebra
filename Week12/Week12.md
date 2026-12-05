@@ -309,7 +309,21 @@ $$
 
 (1) 若 $a_{11},a_{22},\cdots,a_{nn}$ 互异，则 $A$ 可以对角化.
 
+>上三角矩阵的特征值即其主对角线上的元素。
+>
+>若 $a_{11},a_{22},\cdots,a_{nn}$ 互异，则每个特征值的代数重数为 $1$，因此每个特征值的几何重数也为 $1$。
+>
+>则 $A$ 可以对角化。
+
 (2) 若 $a_{11}=a_{22}=\cdots=a_{nn}$，并且至少有一个 $a_{kl}\neq0\ (l>k)$，则 $A$ 不可以对角化.
+
+>设 $a_{11}=a_{22}=\cdots=a_{nn}=\lambda$，则 $A-\lambda I$ 是一个上三角阵，其主对角线上的元素全为 $0$，因此 $\det(A-\lambda I)=0$，所以 $\lambda$ 是 $A$ 的唯一特征值。
+>
+>$|A-\lambda I|=0$.
+>
+>由于至少有一个 $a_{kl}\neq0\ (l>k)$，因此 $A-\lambda I$ 的秩小于 $n-1$，所以 $\lambda$ 的几何重数小于其代数重数。
+>
+>因此 $A$ 不可以对角化。
 
 **15.** 设 $A$ 为 $n$ 阶矩阵，$\alpha_1,\alpha_2,\cdots,\alpha_n$ 为 $n$ 维非零列向量，
 
@@ -321,4 +335,24 @@ $$
 
 (1) 向量组 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 线性无关.
 
+>设 $k_1\alpha_1+k_2\alpha_2+\cdots+k_n\alpha_n=0$.
+>
+>将此等式左乘 $A$，则 $k_1A\alpha_1+k_2A\alpha_2+\cdots+k_nA\alpha_n=k_1\alpha_2+k_2\alpha_3+\cdots+k_{n-1}\alpha_n=0$.
+>
+>继续左乘 $A$，则 $k_1\alpha_3+k_2\alpha_4+\cdots+k_{n-2}\alpha_n=0$.
+>
+>因此，$k_1\alpha_n=0$.
+>
+>由于 $\alpha_n\neq0$，所以 $k_1=0$.
+>
+>同理，$k_2=k_3=\cdots=k_n=0$.
+>
+>因此 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 线性无关.
+
 (2) $A$ 不可以对角化.
+
+>由于 $A^n\alpha_1=0$，因此 $A^n=0$。因此 $A$ 为幂零矩阵，其特征值均为 $0$.
+>
+>因此 $\lambda=0$ 的代数重数为 $n$，而 $A\neq0$，所以 $\lambda=0$ 的几何重数小于 $n$。
+>
+>因此 $A$ 不可以对角化.
