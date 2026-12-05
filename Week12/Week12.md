@@ -1,7 +1,5 @@
 # 2026版第十二周作业（矩阵的特征值与特征向量（一））
 
-## A组作业（必做）
-
 **1.** 设
 
 $$
@@ -49,9 +47,43 @@ $$
 
 (1) 将 $A$ 看作复矩阵，$A$ 的特征值为 $\pm bi,\ b\in\mathbb{R}$；
 
+>设 $\lambda$ 为 $A$ 的特征值，$\alpha$ 为 $A$ 从属于 $\lambda$ 的特征向量，则有
+>$$
+>A\alpha=\lambda\alpha.
+>$$
+>两边取共轭转置，得到
+>$$
+>\alpha^{T}A^{T}=\bar\lambda\alpha^{T}.
+>$$
 >
+>由于 $A$ 是实反对称矩阵，因此 $A^{T}=-A$，因此有
+>$$
+>\alpha^{T}(-A)=\bar\lambda\alpha^{T}.
+>$$
+>两边同时乘以 $-1$，得到
+>$$
+>\alpha^{T}A=-\bar\lambda\alpha^{T}.
+>$$
+>
+>右乘 $\alpha$，得到
+>$$
+>\alpha^{T}A\alpha=-\bar\lambda\alpha^{T}\alpha.
+>$$
+>由于 $A\alpha=\lambda\alpha$，因此有
+>$$
+>(\lambda+\bar\lambda)\alpha^{T}\alpha=0
+>$$
+>由于 $\alpha$ 是非零向量，因此 $\alpha^{T}\alpha\neq0$，因此有 $\lambda+\bar\lambda=0$，即 $\lambda$ 为纯虚数，设 $\lambda=bi$，其中 $b\in\mathbb{R}$.
+>
+>又因为 $A$ 是实矩阵，因此特征值按共轭成对出现，因此 $\pm bi$ 也是 $A$ 的特征值.
 
 (2) $|I_n-3A^{2}|>0$.
+
+>由于 $A$ 是实反对称矩阵，因此 $A$ 的特征值为 $\pm bi,\ b\in\mathbb{R}$，因此 $A^{2}$ 的特征值为 $-b^2$，其中 $b\in\mathbb{R}$.
+>
+>因此 $I_n-3A^{2}$ 的特征值为 $1+3b^2>0$.
+>
+>因此 $|I_n-3A^2|=\prod\lambda>0$.
 
 **4.** 设 $2$ 阶实矩阵 $A$ 和 $B$ 满足 $B=2A$，并且矩阵 $A$ 的特征值为 $-\dfrac{1}{2},2$，若
 
@@ -155,6 +187,14 @@ B=\begin{bmatrix}
 $$
 
 问 $AB$ 是否可以对角化？并说明理由.
+
+>$|\lambda I_4-AB|=|\lambda I_2-BA|=\begin{vmatrix}\lambda+4&2\\-2&\lambda-4\end{vmatrix}=(\lambda+4)(\lambda-4)+4=\lambda^2-12$.
+>
+>则 $AB$ 的特征值为 $\lambda_1=2\sqrt3$，$\lambda_2=-2\sqrt3$，$\lambda_3=\lambda_4=0$.
+>
+>对于 $\lambda=0$，其代数重数为 $2$，$r(AB)=r(A)=2$，因此 $\lambda=0$ 的几何重数为 $2$.
+>
+>因此 $AB$ 每个特征值的几何重数等于其代数重数，所以 $AB$ 可以对角化.
 
 **9.** 已知矩阵
 
