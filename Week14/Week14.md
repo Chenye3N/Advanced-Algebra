@@ -1,10 +1,57 @@
 # 第十四周作业（2026，正定矩阵）
 
-> 注：原 PDF 中的红色文字以下以粗体表示。
-
-## A组作业（**必做**）
-
 1. 教材第五章习题 7(3)(4)，8(2)，10，12，16。
+
+>7. 判断下列二次型是否正定。
+>
+>    (3). $\sum\limits_{i=1}^nx_i^2+\sum\limits_{1\le i<j\le n}x_ix_j$.
+>       >$A=\begin{bmatrix}1&\frac{1}{2}&\cdots&\frac{1}{2}\\\frac{1}{2}&1&\cdots&\frac{1}{2}\\\vdots&\vdots&\ddots&\vdots\\\frac{1}{2}&\frac{1}{2}&\cdots&1\end{bmatrix}$
+>       >
+>       >设 $D_n=|A|$.
+>       >
+>       >$D_n=\begin{bmatrix}1&\frac12&\frac12&\cdots&\frac12\\-\frac12&\frac12&0&\cdots&0\\-\frac12&0&\frac12&\cdots&0\\\vdots&\vdots&\vdots&\ddots&\vdots\\-\frac12&0&0&\cdots&\frac12\end{bmatrix}=\dfrac12D_{n-1}-\dfrac12\times(-1)^{n+1}\times(\dfrac12)^{n-1}\times(-1)^{n-2}=\dfrac12D_{n-1}+\dfrac1{2^n}$.
+>       >
+>       >$D_1=1>0$，因此 $D_n>0$.
+>       >
+>       >因此 $A$ 的所有主子式均大于零，所以 $f$ 正定。
+>
+>    (4). $\sum\limits_{i=1}^nx_i^2+\sum\limits_{i=1}^{n-1}x_ix_{i+1}$.
+>       >$A=\begin{bmatrix}1&\frac12&\cdots&0\\\frac12&1&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&1\end{bmatrix}$.
+>       >
+>       >$D_n=|A|=D_{n-1}-\dfrac14 D_{n-2}$.
+>       >
+>       >解得 $D_n=\dfrac{n+1}{2^n}>0$.
+>       >
+>       >因此 $A$ 的所有主子式均大于零，所以 $f$ 正定。
+>
+>8. $t$ 取什么值时，下列二次型时正定的：
+>
+>    (2). $x_1^2+4x_2^2+x_3^2+2tx_1x_2+10x_1x_3+6x_2x_3$.
+>       >$A=\begin{bmatrix}1&t&5\\t&4&3\\5&3&1\end{bmatrix}$.
+>       >
+>       >$\Delta_1=1>0$.
+>       >
+>       >$\Delta_2=4-t^2>0\Rightarrow -2<t<2$.
+>       >
+>       >$\Delta_3=|A|=-t^2+30t-105>0\Rightarrow 15-2\sqrt{30}<t<15+2\sqrt{30}$.
+>       >
+>       >因此，不存在 $t$ 使二次型正定。
+>
+>10. 设 $A$ 是实对称矩阵，证明：当实数 $t$ 充分大时，$A+tI_n$ 是正定矩阵。
+>       >由于 $A$ 是实对称矩阵，则 $A$ 有 $n$ 个特征值 $\lambda_1,\lambda_2,\dots,\lambda_n$.
+>       >
+>       >则 $A+tI_n$ 的特征值为 $\lambda_1+t,\lambda_2+t,\dots,\lambda_n+t$.
+>       >
+>       >当 $t$ 充分大时，$\lambda_i+t>0$，因此 $A+tI_n$ 是正定矩阵。
+>
+>12. 设 $A$ 是 $n$ 阶实对称矩阵，且 $|A|<0$。证明：必存在 $n$ 维向量 $X\neq0$，使得 $X^TAX<0$.
+>       >
+>
+>16. 设 $f(x_1,x_2,\dots,x_n)=X^TAX$ 是一实二次型。已知有 $n$ 维向量 $X_1,X_2$，使
+>$$
+>X_1^TAX_1>0,\quad X_2^TAX_2<0.
+>$$
+>证明：必存在 $n$ 维向量 $X_0\neq0$，使得 $X_0^TAX_0=0$.
 
 2. 令 $f(x_1,\dots,x_n)=\sum_{i=1}^{n}x_i^2+3\sum_{1\le i<j\le n}x_ix_j$，判定 $f$ 是否正定。
 
