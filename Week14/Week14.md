@@ -45,13 +45,24 @@
 >       >当 $t$ 充分大时，$\lambda_i+t>0$，因此 $A+tI_n$ 是正定矩阵。
 >
 >12. 设 $A$ 是 $n$ 阶实对称矩阵，且 $|A|<0$。证明：必存在 $n$ 维向量 $X\neq0$，使得 $X^TAX<0$.
+>       >由于 $|A|<0$，则 $A$ 不是正定矩阵，也不是半正定矩阵。
 >       >
+>       >因此存在 $X$，使得 $X^TAX<0$.
 >
->16. 设 $f(x_1,x_2,\dots,x_n)=X^TAX$ 是一实二次型。已知有 $n$ 维向量 $X_1,X_2$，使
->$$
->X_1^TAX_1>0,\quad X_2^TAX_2<0.
->$$
->证明：必存在 $n$ 维向量 $X_0\neq0$，使得 $X_0^TAX_0=0$.
+>16. 设 $f(x_1,x_2,\dots,x_n)=X^TAX$ 是一实二次型。已知有 $n$ 维向量 $X_1,X_2$，使 $X_1^TAX_1>0,\quad X_2^TAX_2<0$。证明：必存在 $n$ 维向量 $X_0\neq0$，使得 $X_0^TAX_0=0$.
+>       >设 $X=X_1+tX_2$.
+>       >
+>       >则 $X^TAX=(X_1+tX_2)^TA(X_1+tX_2)=X_1^TAX_1+(X_1^TAX_2+X_2^TAX_1)t+(X_2^TAX_2)t^2=(X_2^TAX_2)t^2+(2X_1^TAX_2)t+(X_1^TAX_1)$.
+>       >
+>       >设 $a=X_2^TX_2,b=2X_1^TAX_2,c=X_1^TAX_1$.
+>       >
+>       >则 $X^TAX=ax^2+bx+c$.
+>       >
+>       >其中 $a<0,c>0$.
+>       >
+>       >因此 $\Delta=b^2-4ac>0$.
+>       >
+>       >因此必定存在 $t$，使得 $X^TAX=0$.
 
 2. 令 $f(x_1,\dots,x_n)=\sum_{i=1}^{n}x_i^2+3\sum_{1\le i<j\le n}x_ix_j$，判定 $f$ 是否正定。
 
@@ -175,6 +186,12 @@
 
 10. 已知 $A,B,C$ 均为 $n$ 阶方阵，其中 $A$ 为正定矩阵，矩阵 $D=\begin{bmatrix}A&B\\B^{\mathrm{T}}&C\end{bmatrix}$。证明：如果 $C-B^{\mathrm{T}}A^{-1}B$ 正定，则 $D$ 正定。
 
+>令 $P=\begin{bmatrix}I&O\\-B^TA^{-1}&I\end{bmatrix}$.
 >
+>$PDP^T=\begin{bmatrix}A&O\\O&C-B^TA^{-1}B\end{bmatrix}$.
 >
+>由于 $A$ 正定，$C-B^TA^{-1}B$ 正定，
 >
+>则 $PDP^T$ 正定。
+>
+>因此 $D$ 正定。
