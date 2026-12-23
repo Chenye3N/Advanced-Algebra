@@ -130,17 +130,31 @@ $$
 
 **作答：**
 
+>$T$ 为正交矩阵，$\det T=1$.
 >
->
->
+>几何意义：$xT$ 表示将 $x$ 旋转。
 
 (2) 计算 $\det B$ 与 $\det C$，由此说明 $R$ 与校准平面的位置关系，并求以 $P_0,P_1,P_2,R$ 为顶点的四面体体积.
 
 **作答：**
 
+>$B=\begin{bmatrix}\frac23&-\frac13&\frac23\\-\frac13&\frac23&\frac23\\-\frac13&-\frac13&\frac23\end{bmatrix}$，$C=\begin{bmatrix}\frac23&-\frac13&-\frac13\\-\frac13&\frac23&-\frac13\\-\frac13&-\frac13&\frac23\end{bmatrix}$.
+>
+>$\det B=-\dfrac23$，$\det C=0$.
+>
+>因此 $R$ 在 $\Pi$ 的上方。
+>
+>四面体体积 $V=\dfrac16|\det B|=\dfrac19$.
+
 (3) 计算 $QQ^T$. 再利用第 1 题的平面方程证明 $\det X=0$.
 
 **作答：**
+
+>$Q=\begin{bmatrix}\dfrac{\sqrt2}2&-\dfrac{\sqrt2}2&0&0\\\dfrac{\sqrt6}6&\dfrac{\sqrt6}6&-\dfrac{\sqrt6}3&0\end{bmatrix}$
+>
+>$QQ^T=\begin{bmatrix}1&0\\0&1\end{bmatrix}=I_2$.
+>
+>$|X|\xrightarrow{3r_4-r_1-r_2-r_3}=0$.
 
 ## 3 响应参数的线性相关性与基础解系
 
